@@ -27,8 +27,10 @@ const createLeafTitleElement = function createLeafTitleElement() {
   return $('<div class="header"></div>');
 };
 
+// Taxon names and codes are admin-editable, so they go in as text and attribute values,
+// never as markup (CVE-2024-34349).
 const createLeafTitleSpan = function createLeafTitleSpan(displayName) {
-  return $(`<span style="margin-right: 5px; cursor: pointer;">${displayName}</span>`);
+  return $('<span style="margin-right: 5px; cursor: pointer;"></span>').text(displayName);
 };
 
 const createLeafContentElement = function createLeafContentElement() {
@@ -49,10 +51,10 @@ $.fn.extend({
         checked = 'checked="checked"';
       }
       if (multi) {
-        return $(`<div class="ui checkbox" data-value="${code}"><input ${checked} type="checkbox" name="${type}"></div>`);
+        return $(`<div class="ui checkbox"><input ${checked} type="checkbox" name="${type}"></div>`).attr('data-value', code);
       }
 
-      return $(`<div class="ui radio checkbox" data-value="${code}"><input ${checked} type="radio" name="${type}"></div>`);
+      return $(`<div class="ui radio checkbox"><input ${checked} type="radio" name="${type}"></div>`).attr('data-value', code);
     };
 
     const isLeafLoaded = function isLeafLoaded(code) {

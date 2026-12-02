@@ -10,6 +10,10 @@
 import 'semantic-ui-css/components/dropdown';
 import $ from 'jquery';
 
+// Names come from admin-editable records (products, taxons, ...). Semantic UI renders a
+// result's name as HTML, so it is escaped here (CVE-2024-34349).
+const escapeHtml = value => $('<div>').text(value == null ? '' : String(value)).html();
+
 $.fn.extend({
   autoComplete() {
     this.each((idx, el) => {
@@ -38,7 +42,7 @@ $.fn.extend({
             return {
               success: true,
               results: response.map(item => ({
-                name: item[choiceName],
+                name: escapeHtml(item[choiceName]),
                 value: item[choiceValue],
               })),
             };
@@ -62,7 +66,7 @@ $.fn.extend({
           onSuccess(response) {
             response.forEach((item) => {
               menuElement.append((
-                $(`<div class="item" data-value="${item[choiceValue]}">${item[choiceName]}</div>`)
+                $('<div class="item"></div>').attr('data-value', item[choiceValue]).text(item[choiceName])
               ));
             });
 
